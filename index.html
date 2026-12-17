@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let's Improve English | 학습 데모</title>
+<meta name="description" content="직장 영어 한 편을 읽고, 단어를 익히고, 내 답변을 녹음해 보세요.">
+<style>
+:root{color-scheme:light;--ink:#172923;--muted:#49605a;--paper:#f4f8f5;--line:#ccdcd3;--brand:#095e49;--soft:#e1f2e9}*{box-sizing:border-box}body{margin:0;font:1rem/1.65 system-ui,sans-serif;color:var(--ink);background:var(--paper)}main,footer{max-width:830px;margin:auto;padding:0 18px}header{padding:42px 0 23px}h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(2rem,6vw,3.1rem);letter-spacing:-.045em;line-height:1.06;margin-bottom:.34em}h2{font-size:1.5rem;line-height:1.25}small,.sub{color:var(--muted)}.badge{display:inline-block;background:var(--soft);color:#174d3d;padding:.18rem .65rem;border-radius:30px;font-weight:700;font-size:.9rem;margin-bottom:1rem}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}button,.button{color:var(--brand);background:white;border:1px solid #a4bcb0;min-height:44px;border-radius:10px;padding:.5rem .75rem;font:inherit;font-weight:650;cursor:pointer;text-align:center}button[aria-selected=true],button.primary{color:white;background:var(--brand);border-color:var(--brand)}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #954306;outline-offset:3px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(16px,4vw,30px);box-shadow:0 7px 24px #19452d0a;margin-bottom:12px}.reading{font-size:clamp(1.05rem,2.7vw,1.15rem);max-width:63ch}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.actions>*{max-width:100%}details{padding:.8em 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700}.term{padding:.85rem 0;border-bottom:1px solid var(--line)}.term p{margin:0}.term label{min-height:44px;display:inline-flex;gap:.5rem;align-items:center;font-weight:600}.words{color:var(--muted)}label[for=prompt]{display:block;font-weight:700}select{display:block;width:100%;font:inherit;margin:.4em 0 .7em;padding:.6em;border:1px solid #a4bcb0;border-radius:8px;color:var(--ink);background:white}audio{width:100%;max-width:460px;margin-top:12px;display:block}audio[hidden],a[hidden],[hidden]{display:none!important}.button{display:inline-flex;align-items:center;text-decoration:none}.status{min-height:1.6em;margin:.55em 0 0;color:var(--muted)}footer{padding-bottom:2rem;color:var(--muted);font-size:.9rem}.reading-recorder{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.reading-recorder h3{margin:0 0 .3rem}.progress{margin:.8em 0;color:var(--brand);font-weight:700}
+</style>
+</head>
+<body><main>
+<header><span class="badge">업무 영어 · 중급 · 자체 제작 교재</span><h1 lang="en">Let’s Improve English</h1><p class="sub">짧은 글 한 편을 읽고, 핵심 단어를 익힌 뒤, 영어로 내 생각을 말해 보세요.</p><p id="progress" class="progress" aria-live="polite"></p></header>
+<nav role="tablist" aria-label="학습 단계"><button id="read-tab" role="tab" aria-controls="read" aria-selected="true">1. 읽기</button><button id="words-tab" role="tab" aria-controls="words" aria-selected="false" tabindex="-1">2. 단어</button><button id="voice-tab" role="tab" aria-controls="voice" aria-selected="false" tabindex="-1">3. 녹음</button></nav>
+<section class="card" id="read" role="tabpanel" aria-labelledby="read-tab">
+<h2 lang="en">One File for the Weekly Report</h2>
+<div class="reading-recorder" aria-labelledby="read-record-title">
+<h3 id="read-record-title">본문 읽기 녹음</h3>
+<p class="sub">녹음을 시작한 뒤 아래 영어 본문을 소리 내어 읽어 보세요.</p>
+<div class="actions"><button id="read-start" class="primary" disabled>읽기 녹음 시작</button><button id="read-stop" disabled>읽기 녹음 종료</button><span id="read-timer" aria-label="읽기 녹음 시간"></span></div>
+<p class="status" id="read-status" role="status">처음 시작할 때 브라우저에서 마이크를 허용하세요.</p>
+<audio id="read-audio" aria-label="저장한 읽기 녹음" controls hidden></audio>
+<div class="actions"><a id="read-download" class="button" hidden>읽기 녹음 다운로드</a><button id="read-remove" hidden>읽기 녹음 삭제</button></div>
+</div><div class="reading" lang="en">
+<p>Every Friday, Mina copied numbers from three spreadsheets into a sales report. The files looked similar, so it was easy to use the wrong version.</p>
+<p>Her team agreed to put the final numbers in one shared folder and name each file with the date. An automated check now flags missing totals, but a person still reviews the report before it is sent.</p>
+<p>Mina can spend more time investigating unusual numbers instead of looking for the right file.</p></div>
+<details><summary>한국어 뜻 확인</summary><p>미나는 매주 금요일 세 개의 스프레드시트에서 숫자를 복사해 판매 보고서를 만들었습니다. 파일들이 비슷해 잘못된 버전을 쓰기 쉬웠습니다. 팀은 확정된 수치를 한 공유 폴더에 모으고 파일명에 날짜를 넣기로 했습니다. 이제 누락된 합계는 자동으로 표시되지만, 발송 전 검토는 여전히 사람이 합니다. 덕분에 미나는 파일을 찾는 대신 평소와 다른 숫자의 원인을 살피는 데 시간을 더 쓸 수 있습니다.</p></details>
+<div class="actions"><button class="primary" id="readDone">읽기 완료</button></div></section>
+<section class="card" id="words" role="tabpanel" aria-labelledby="words-tab" hidden>
+<h2>핵심 단어</h2><p class="sub">예문까지 읽고 기억한 단어에 표시하세요.</p>
+<div class="term"><p><strong lang="en">version</strong> · 버전, 판본</p><p class="words" lang="en">Open the latest version.</p><label><input type="checkbox" value="version"> 기억했어요</label></div>
+<div class="term"><p><strong lang="en">flag</strong> · 주의가 필요한 항목을 표시하다</p><p class="words" lang="en">The check flags a missing value.</p><label><input type="checkbox" value="flag"> 기억했어요</label></div>
+<div class="term"><p><strong lang="en">review</strong> · 검토하다</p><p class="words" lang="en">Please review the report before Friday.</p><label><input type="checkbox" value="review"> 기억했어요</label></div>
+<div class="actions"><button id="goVoice" class="primary">녹음 연습하기</button></div></section>
+<section class="card" id="voice" role="tabpanel" aria-labelledby="voice-tab" hidden>
+<h2>내 답변 녹음하기</h2><p>질문 하나를 골라 영어로 30초 정도 답해 보세요.</p>
+<label for="prompt">연습 질문</label><select id="prompt" lang="en"><option value="mistakes">What caused the team’s mistakes?</option><option value="automate">Which step would you automate first, and why?</option><option value="human-review">What repeated task should a person still check?</option></select>
+<p class="sub" id="questionStatus">질문별 마지막 답변 한 개를 보관해요.</p>
+<div class="actions"><button id="start" class="primary" disabled>녹음 시작</button><button id="stop" disabled>녹음 종료</button><span id="timer" aria-label="녹음 시간"></span></div>
+<p class="status" id="status" role="status">처음 시작할 때 브라우저에서 마이크를 허용하세요.</p>
+<audio id="audio" controls hidden></audio>
+<div class="actions"><a id="download" class="button" hidden>녹음 다운로드</a><button id="remove" hidden>녹음 삭제</button></div>
+<details id="legacy" hidden><summary>이전 버전에서 저장한 녹음</summary><p class="sub">어떤 질문의 답변인지 기록되지 않아 따로 보관했어요.</p><audio id="legacyAudio" controls></audio><div class="actions"><a id="legacyDownload" class="button">이전 녹음 다운로드</a></div></details>
+</section></main>
+<footer>녹음과 진도는 이 브라우저에만 저장되며 서버로 전송되지 않습니다. 본문 읽기 녹음 1개와 질문별 마지막 답변을 이 브라우저에서 다시 들을 수 있습니다.</footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), tabs=[...document.querySelectorAll('[role=tab]')], words=[...document.querySelectorAll('input[type=checkbox]')], key='english-demo-progress-v1';
+let progress={read:false,words:[]};
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.words))progress=saved}catch{}
+const questionIds=['mistakes','automate','human-review'], recordings=new Map(), temporary=new Map();
+const readingId='reading-weekly-report';
+function paint(){el('progress').textContent='진도: 읽기 '+(progress.read?'완료':'대기')+' · 단어 '+progress.words.length+'/3 · 읽기 녹음 '+(recordings.has(readingId)?'완료':'대기')+' · 답변 녹음 '+questionIds.filter(id=>recordings.has(id)).length+'/3'}
+function save(){try{localStorage.setItem(key,JSON.stringify(progress))}catch{}paint()}
+function show(id,focus=false){if(active && active.panel!==id)return;for(const t of tabs){const yes=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',String(yes));t.tabIndex=yes?0:-1;el(t.getAttribute('aria-controls')).hidden=!yes;if(yes&&focus)t.focus()}}
+tabs.forEach((t,i)=>{t.onclick=()=>show(t.getAttribute('aria-controls'));t.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1,Home:-i,End:tabs.length-1-i}[e.key];if(d!==undefined){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length].getAttribute('aria-controls'),true)}}});
+el('readDone').onclick=()=>{progress.read=true;save();show('words',true)};el('goVoice').onclick=()=>show('voice',true);
+words.forEach(w=>{w.checked=progress.words.includes(w.value);w.onchange=()=>{progress.words=words.filter(x=>x.checked).map(x=>x.value);save()}});
+const prompt=el('prompt');
+const reading={panel:'read',prefix:'read-',id:()=>readingId,label:'읽기 녹음'};
+const answer={panel:'voice',prefix:'',id:()=>prompt.value,label:'답변 녹음'};
+const views=[reading,answer];
+const control=(v,id)=>el(v.prefix+id);
+const msg=(v,s)=>control(v,'status').textContent=s;
+const storageKey=id=>id===readingId?'reading:weekly-report':'answer:'+id;
+let db,rec,stream,tick,startTime,active=null,ready=false;
+function openDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open('english-demo-recordings',1);q.onupgradeneeded=()=>q.result.createObjectStore('clips');q.onsuccess=()=>resolve(q.result);q.onerror=q.onblocked=()=>reject(q.error)})}
+function clip(mode,action){return new Promise((resolve,reject)=>{if(!db){reject(Error('Storage unavailable'));return}const tx=db.transaction('clips',mode),q=action(tx.objectStore('clips'));tx.oncomplete=()=>resolve(q.result);tx.onerror=tx.onabort=()=>reject(tx.error)})}
+function extension(blob){return /mp4/.test(blob.type)?'m4a':/ogg/.test(blob.type)?'ogg':/wav/.test(blob.type)?'wav':'webm'}
+function render(v){
+  const id=v.id(), pending=temporary.get(id), saved=recordings.get(id), blob=pending||saved;
+  const audio=control(v,'audio'), download=control(v,'download'), remove=control(v,'remove');
+  if(v.url)URL.revokeObjectURL(v.url);
+  v.url=blob?URL.createObjectURL(blob):null;
+  if(blob){audio.src=v.url;download.href=v.url;download.download='my-english-'+id+'.'+extension(blob)}
+  else{audio.removeAttribute('src');audio.load();download.removeAttribute('href')}
+  for(const item of [audio,download,remove])item.hidden=!blob;
+  remove.textContent=pending?'임시 녹음 지우기':v.label+' 삭제';
+  if(v===answer)el('questionStatus').textContent=pending?'임시 녹음이 있어요. 창을 닫기 전에 내려받으세요.':saved?'이 질문에 저장한 녹음이 있어요. 다시 녹음하면 이 질문의 답변만 바뀝니다.':'이 질문에 저장한 녹음이 없어요.';
+  if(v===reading&&saved&&!pending&&!control(v,'status').textContent)msg(v,'저장한 읽기 녹음을 다시 들을 수 있어요.');
+  paint();
+}
+function locks(){for(const v of views){control(v,'start').disabled=!ready||!!active;control(v,'remove').disabled=!!active}
+  prompt.disabled=!ready||!!active;
+  el('readDone').disabled=!!active;el('goVoice').disabled=!!active;
+  for(const t of tabs)t.disabled=!!active&&t.getAttribute('aria-controls')!==active.panel
+}
+function cleanup(v){clearInterval(tick);control(v,'timer').textContent='';stream?.getTracks().forEach(t=>t.stop());stream=null;control(v,'stop').disabled=true;active=null;locks()}
+prompt.disabled=true;
+prompt.onchange=()=>{render(answer);msg(answer,'')};
+(async()=>{try{
+  db=await openDB();
+  const ids=[...questionIds,readingId];
+  const [older,...saved]=await Promise.all(['latest',...ids.map(storageKey)].map(k=>clip('readonly',s=>s.get(k))));
+  saved.forEach((blob,i)=>{if(blob)recordings.set(ids[i],blob)});
+  if(older){const localUrl=URL.createObjectURL(older);el('legacyAudio').src=localUrl;el('legacyDownload').href=localUrl;el('legacyDownload').download='my-english-previous.'+extension(older);el('legacy').hidden=false}
+  if(recordings.has(readingId))msg(reading,'저장한 읽기 녹음을 다시 들을 수 있어요. 다시 녹음하면 읽기 녹음만 바뀝니다.');
+}catch{for(const v of views)msg(v,'이 브라우저에서 저장된 녹음을 읽지 못했어요. 새 녹음은 내려받을 수 있어요.')}
+finally{for(const v of views)render(v);ready=true;locks()}})();
+for(const v of views){
+  control(v,'start').onclick=async()=>{
+    if(active)return;
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){msg(v,'이 화면에서는 마이크를 쓸 수 없어요. Safari 또는 Chrome에서 링크를 열어 주세요.');return}
+    const id=v.id();
+    active=v;locks();
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      for(const view of views)control(view,'audio').pause();
+      el('legacyAudio').pause();
+      const parts=[];let failed=false;
+      rec=new MediaRecorder(stream);
+      rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+      rec.onerror=()=>{failed=true;cleanup(v);msg(v,'녹음 중 오류가 났어요. 다시 시작해 주세요.')};
+      rec.onstop=async()=>{
+        if(failed)return;
+        clearInterval(tick);stream?.getTracks().forEach(t=>t.stop());stream=null;
+        const blob=new Blob(parts,{type:rec.mimeType||parts[0]?.type||'audio/webm'});
+        if(!blob.size){cleanup(v);msg(v,'녹음이 비어 있어요. 잠시 말한 뒤 다시 시도해 주세요.');return}
+        try{await clip('readwrite',s=>s.put(blob,storageKey(id)));recordings.set(id,blob);temporary.delete(id);msg(v,v.label+'을 저장했어요.')}
+        catch{temporary.set(id,blob);msg(v,'브라우저에 저장하지 못했어요. 이 화면을 닫기 전에 녹음을 내려받으세요.')}
+        render(v);cleanup(v);
+      };
+      rec.start();control(v,'stop').disabled=false;startTime=Date.now();control(v,'timer').textContent='0:00';
+      tick=setInterval(()=>{const sec=Math.floor((Date.now()-startTime)/1000);control(v,'timer').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},250);
+      msg(v,v===reading?'녹음 중이에요. 아래 본문을 소리 내어 읽어 보세요.':'녹음 중이에요. 끝나면 녹음 종료를 눌러 주세요.');
+    }catch(e){cleanup(v);msg(v,e.name==='NotAllowedError'?'마이크 사용이 허용되지 않았어요. 브라우저 권한을 확인해 주세요.':'마이크를 열지 못했어요. 연결을 확인하고 다시 시도해 주세요.')}
+  };
+  control(v,'stop').onclick=()=>{if(active===v&&rec?.state==='recording'){control(v,'stop').disabled=true;msg(v,'녹음을 정리하고 있어요.');rec.stop()}};
+  control(v,'remove').onclick=async()=>{
+    if(active)return;
+    const id=v.id();active=v;locks();
+    try{if(temporary.has(id)){temporary.delete(id);msg(v,'임시 녹음을 지웠어요.')}
+      else{await clip('readwrite',s=>s.delete(storageKey(id)));recordings.delete(id);msg(v,v.label+'을 삭제했어요.')}
+      render(v);
+    }catch{msg(v,'저장된 녹음을 삭제하지 못했어요. 다시 시도해 주세요.')}
+    finally{cleanup(v)}
+  };
+}
+paint();
+</script></body></html>
